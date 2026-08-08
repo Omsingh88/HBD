@@ -1,0 +1,400 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #0a0a2e;
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+html { scroll-behavior: smooth; }
+
+.music-toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 110, 196, 0.8);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 110, 196, 0.4);
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.music-toggle-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 110, 196, 1);
+}
+
+/* ========== HERO ========== */
+#hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background: radial-gradient(ellipse at center, #1a0a3e, #0a0a2e);
+    overflow: hidden;
+}
+
+.confetti-container {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    animation: fadeUp 1s ease-out;
+}
+
+.hero-cake {
+    font-size: 100px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, #ff6ec4, #ffd86f, #66f0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 20px 0 10px;
+    text-shadow: none;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: #c4b5fd;
+    margin-bottom: 36px;
+}
+
+.scroll-btn {
+    display: inline-block;
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 1.2rem;
+    animation: pulseDown 1.5s infinite;
+}
+
+@keyframes pulseDown {
+    0%,100% { transform: translateY(0); opacity: 0.7; }
+    50% { transform: translateY(10px); opacity: 1; }
+}
+
+/* ========== SECTIONS ========== */
+section {
+    padding: 80px 20px;
+}
+
+.section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, #ff6ec4, #ffd86f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.section-sub {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+/* ========== GALLERY ========== */
+#gallery {
+    background: linear-gradient(180deg, #0a0a2e, #1a0533);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(124,58,237,0.3);
+    border: 4px solid rgba(255,255,255,0.1);
+    background: linear-gradient(45deg, #ff6ec4, #7c3aed);
+    padding: 3px; /* Creates a glowing border effect */
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+}
+
+/* Make photos look slightly scattered */
+.gallery-frame:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+.gallery-frame:nth-child(even) {
+    transform: rotate(3deg) translateY(15px);
+}
+
+.gallery-frame:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    box-shadow: 0 15px 40px rgba(255,110,196,0.6), 0 0 20px rgba(255,110,196,0.4);
+    z-index: 10;
+    border-color: rgba(255,255,255,0.8);
+}
+
+/* Continuous floating animation applied after they enter */
+.gallery-frame.float {
+    animation: floatAnim 6s ease-in-out infinite;
+}
+.gallery-frame:nth-child(even).float {
+    animation-delay: -3s; /* Offset the floating */
+}
+.gallery-frame:nth-child(3n).float {
+    animation-duration: 8s;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.gallery-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px; /* Inner radius */
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 30px 16px 16px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    text-align: center;
+    color: #fbbf24;
+}
+
+/* ========== WISHES ========== */
+#wishes {
+    background: linear-gradient(180deg, #1a0533, #0c1445);
+}
+
+.wishes-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.wish-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,110,196,0.4);
+}
+
+.wish-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.wish-card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* ========== GAME SECTION ========== */
+#game-section {
+    background: linear-gradient(180deg, #0c1445, #0a0a2e);
+}
+
+.game-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(124,58,237,0.4);
+    box-shadow: 0 0 50px rgba(124,58,237,0.2);
+    aspect-ratio: 16/9;
+}
+
+.game-wrapper canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+    background: radial-gradient(ellipse at center, rgba(30,10,60,0.95), rgba(5,5,30,0.98));
+}
+
+.screen-content {
+    text-align: center;
+    color: #fff;
+    animation: fadeUp 0.8s ease-out;
+}
+
+.cake-emoji {
+    font-size: 60px;
+    animation: bounce 1.5s infinite;
+}
+
+.screen h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    background: linear-gradient(135deg, #ff6ec4, #ffd86f, #66f0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 12px 0;
+}
+
+.controls-info {
+    display: flex; gap: 20px; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1rem; color: #94a3b8;
+}
+
+.btn-glow {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    padding: 12px 36px;
+    border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #ff6ec4, #7c3aed);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(124,58,237,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-glow:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px rgba(255,110,196,0.6);
+}
+
+.win-message {
+    font-size: 1.2rem;
+    color: #fbbf24;
+    margin: 10px 0;
+}
+
+.win-sub {
+    font-size: 1rem;
+    color: #a5b4fc;
+    margin-bottom: 20px;
+}
+
+#hud {
+    position: absolute;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    gap: 20px;
+    z-index: 5;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: #fff;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.hud-item {
+    display: flex; align-items: center; gap: 4px;
+}
+
+.fireworks {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* ========== FOOTER ========== */
+#footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #0a0a2e, #050518);
+}
+
+.footer-emoji {
+    font-size: 2.5rem;
+    letter-spacing: 12px;
+    margin-bottom: 16px;
+}
+
+.footer-msg {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #f472b6;
+    margin-bottom: 8px;
+}
+
+.footer-year {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.wish-card {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-frame {
+    opacity: 0;
+    transform: translateY(30px) scale(0.85) rotate(-3deg);
+    transition: opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wish-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.gallery-frame.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+    .hero-title { font-size: 2.8rem; }
+    .hero-cake { font-size: 70px; }
+    .section-title { font-size: 1.8rem; }
+    .game-wrapper { aspect-ratio: 4/3; }
+}

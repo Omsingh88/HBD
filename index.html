@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday Arti!</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ENTRY OVERLAY -->
+    <div id="entry-overlay" style="position:fixed;inset:0;z-index:9999;background:#0a0a2e;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity 0.8s;">
+        <div style="font-size:80px;animation:bounce 2s infinite;">🎁</div>
+        <h2 style="font-family:'Fredoka One', cursive;font-size:2.5rem;color:#ff6ec4;margin:20px;">Tap to Open Gift!</h2>
+    </div>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="happy_birthday.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" class="music-toggle-btn">🎵 Play Music</button>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="confetti-container" id="confetti"></div>
+        <div class="hero-content">
+            <div class="hero-cake">🎂</div>
+            <h1 class="hero-title">Happy Birthday Arti!</h1>
+            <p class="hero-subtitle">Wishing you the most amazing day ever 🎈🎉</p>
+            <a href="#gallery" class="scroll-btn">↓ Scroll Down</a>
+        </div>
+    </section>
+
+    <!-- PHOTO SECTION -->
+    <section id="gallery">
+        <h2 class="section-title">📸 Memories</h2>
+        <p class="section-sub">A picture is worth a thousand wishes!</p>
+        <div class="gallery-grid">
+            <div class="gallery-frame">
+                <img src="IMG-20250809-WA0002.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000149621.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000167214.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000172710.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175439.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175440.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175443.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175455.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175457.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175458.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175659.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000175660.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000195889.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+            <div class="gallery-frame">
+                <img src="images/1000195894.jpg" alt="Memory" class="gallery-photo" />
+            </div>
+        </div>
+    </section>
+
+    <!-- WISHES SECTION -->
+    <section id="wishes">
+        <h2 class="section-title">💌 Birthday Wishes</h2>
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <div class="wish-icon">🌟</div>
+                <p>May all your dreams come true and every wish find its way to you!</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🎁</div>
+                <p>Another year of amazing adventures, unforgettable memories, and endless happiness!</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🍰</div>
+                <p>Life is short — eat the cake, make the wish, and enjoy every single moment!</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🚀</div>
+                <p>Here's to another trip around the sun — may it be your best one yet!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAME SECTION -->
+    <section id="game-section">
+        <h2 class="section-title">🎮 Birthday Adventure Game</h2>
+        <p class="section-sub">Collect all the gifts & cake to unlock the birthday surprise!</p>
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <!-- Game Overlays -->
+            <div id="startScreen" class="screen">
+                <div class="screen-content">
+                    <div class="cake-emoji">🎂</div>
+                    <h3>Ready to Play?</h3>
+                    <div class="controls-info">
+                        <span>⬅️➡️ Move</span>
+                        <span>⬆️ Jump</span>
+                    </div>
+                    <button id="startBtn" class="btn-glow">🎮 Start Adventure!</button>
+                </div>
+            </div>
+            <div id="winScreen" class="screen" style="display:none">
+                <div class="screen-content">
+                    <div class="fireworks" id="fireworks"></div>
+                    <h3>🎉 You Did It! 🎉</h3>
+                    <p class="win-message">You collected all the birthday treats!</p>
+                    <p class="win-sub">Happy Birthday Arti! 🥳🎈🎁</p>
+                    <button id="replayBtn" class="btn-glow">🔄 Play Again</button>
+                </div>
+            </div>
+            <div id="hud">
+                <div class="hud-item">🎁 <span id="giftCount">0</span>/<span id="giftTotal">0</span></div>
+                <div class="hud-item">🍰 <span id="cakeCount">0</span>/<span id="cakeTotal">0</span></div>
+                <div class="hud-item">Level <span id="levelNum">1</span>/3</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-content">
+            <p class="footer-emoji">🎂🎈🎁🎉🥳</p>
+            <p class="footer-msg">Made with ❤️ just for you!</p>
+            <p class="footer-year">Happy Birthday Arti 2025</p>
+        </div>
+    </footer>
+
+    <script src="confetti.js?v=5"></script>
+    <script src="levels.js?v=5"></script>
+    <script src="renderer.js?v=5"></script>
+    <script src="game.js?v=5"></script>
+</body>
+</html>
